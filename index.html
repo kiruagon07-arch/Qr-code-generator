@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>QR Code generator </title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8620040599485373"
+     crossorigin="anonymous"></script>
+<body>
+
+<div class="container">
+  <h1>Générateur QR Code</h1>
+  <input type="text" id="text" placeholder="Entre ta phrase ici">
+  <br>
+  <button onclick="generateQR()">Générer</button>
+  <div id="qrcode"></div>
+</div>
+
+<div class="bubbles" id="bubbles"></div>
+
+<script>
+function generateQR() {
+  let container = document.getElementById("qrcode");
+  container.innerHTML = "";
+  
+  let text = document.getElementById("text").value;
+  
+  new QRCode(container, {
+    text: text,
+    width: 200,
+    height: 200
+  });
+}
+
+/* Génération des bulles */
+function createBubbles() {
+  const bubblesContainer = document.getElementById("bubbles");
+
+  for (let i = 0; i < 30; i++) {
+    let bubble = document.createElement("span");
+    
+    let size = Math.random() * 20 + 10;
+    bubble.style.width = size + "px";
+    bubble.style.height = size + "px";
+    bubble.style.left = Math.random() * window.innerWidth + "px";
+    bubble.style.animationDuration = (Math.random() * 10 + 5) + "s";
+
+    bubblesContainer.appendChild(bubble);
+  }
+}
+
+createBubbles();
+</script>
+
+</body>
+</html>
